@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生命中的美好 · 人与自然</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF8F0;
+  --cream-warm: #F5EDE0;
+  --earth: #3C2A21;
+  --earth-light: #6B4D3C;
+  --forest-deep: #1B4332;
+  --forest: #2D6A4F;
+  --forest-light: #40916C;
+  --moss: #95C9A3;
+  --amber: #D4A373;
+  --gold: #E9C46A;
+  --terracotta: #BC6C25;
+  --sky: #457B9D;
+  --sky-light: #A8DADC;
+  --coral: #E07A5F;
+  --lavender: #9B8EC4;
+  --text: #3C2A21;
+  --text-light: #6B5B4F;
+  --white: #FFFCF7;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Noise Texture Overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── Floating Organic Shapes ── */
+.floating-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-leaf {
+  position: absolute;
+  opacity: 0.06;
+  animation: floatLeaf 20s infinite ease-in-out;
+}
+
+.floating-leaf:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; width: 120px; }
+.floating-leaf:nth-child(2) { top: 60%; left: 85%; animation-delay: -5s; width: 90px; }
+.floating-leaf:nth-child(3) { top: 30%; left: 45%; animation-delay: -10s; width: 80px; }
+.floating-leaf:nth-child(4) { top: 75%; left: 15%; animation-delay: -15s; width: 100px; }
+.floating-leaf:nth-child(5) { top: 20%; left: 75%; animation-delay: -7s; width: 70px; }
+.floating-leaf:nth-child(6) { top: 85%; left: 55%; animation-delay: -12s; width: 110px; }
+
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-30px) rotate(5deg) scale(1.05); }
+  50% { transform: translateY(-15px) rotate(-3deg) scale(0.95); }
+  75% { transform: translateY(-40px) rotate(8deg) scale(1.02); }
+}
+
+/* ── Custom Cursor Trail ── */
+.cursor-trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--forest-light);
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* ── Navigation ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s ease;
+  mix-blend-mode: difference;
+}
+
+nav.scrolled {
+  background: rgba(253, 248, 240, 0.92);
+  backdrop-filter: blur(20px);
+  mix-blend-mode: normal;
+  padding: 1rem 3rem;
+  box-shadow: 0 1px 0 rgba(60, 42, 33, 0.08);
+}
+
+nav.scrolled .nav-brand,
+nav.scrolled .nav-links a {
+  color: var(--earth);
+}
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  transition: color 0.4s;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.4s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ── Hero Section ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(170deg, #1B4332 0%, #2D6A4F 30%, #40916C 60%, #52B788 100%);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(233, 196, 106, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(168, 218, 220, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(149, 201, 163, 0.12) 0%, transparent 50%);
+  animation: heroGlow 8s infinite alternate ease-in-out;
+}
+
+@keyframes heroGlow {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ── Hero Parallax Elements ── */
+.hero-leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-leaf {
+  position: absolute;
+  opacity: 0.08;
+  animation: heroLeafFloat 12s infinite ease-in-out;
+}
+
+.hero-leaf:nth-child(1) { top: 15%; left: 10%; width: 180px; animation-delay: 0s; }
+.hero-leaf:nth-child(2) { top: 55%; left: 80%; width: 140px; animation-delay: -3s; }
+.hero-leaf:nth-child(3) { top: 25%; left: 60%; width: 100px; animation-delay: -6s; }
+.hero-leaf:nth-child(4) { top: 70%; left: 25%; width: 160px; animation-delay: -9s; }
+.hero-leaf:nth-child(5) { top: 40%; left: 40%; width: 90px; animation-delay: -2s; }
+.hero-leaf:nth-child(6) { top: 80%; left: 65%; width: 130px; animation-delay: -7s; }
+
+@keyframes heroLeafFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-25px) rotate(6deg); }
+  66% { transform: translateY(-10px) rotate(-4deg); }
+}
+
+/* ── Light Particles ── */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: particleFloat 6s infinite ease-in-out;
+  opacity: 0;
+}
+
+.particle:nth-child(1) { left: 15%; top: 30%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 35%; top: 60%; animation-delay: 1s; }
+.particle:nth-child(3) { left: 55%; top: 25%; animation-delay: 2s; }
+.particle:nth-child(4) { left: 75%; top: 50%; animation-delay: 0.5s; }
+.particle:nth-child(5) { left: 25%; top: 70%; animation-delay: 1.5s; }
+.particle:nth-child(6) { left: 65%; top: 40%; animation-delay: 3s; }
+.particle:nth-child(7) { left: 45%; top: 80%; animation-delay: 2.5s; }
+.particle:nth-child(8) { left: 85%; top: 20%; animation-delay: 0.8s; }
+.particle:nth-child(9) { left: 10%; top: 50%; animation-delay: 3.5s; }
+.particle:nth-child(10) { left: 50%; top: 45%; animation-delay: 1.8s; }
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.7; }
+  50% { transform: translateY(-60px) scale(1.8); opacity: 0.4; }
+  80% { opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.hero-pre-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.2s forwards;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.4s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.6s forwards;
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.8s forwards;
+}
+
+.hero-scroll-indicator span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; height: 40px; }
+  50% { opacity: 1; height: 55px; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section Styles ── */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 8rem 3rem;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--earth);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--forest);
+}
+
+.section-body {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.9;
+  max-width: 600px;
+}
+
+/* ── Divider ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.section-divider::before {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: var(--amber);
+}
+
+.section-divider .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--forest-light);
+}
+
+/* ── Forest Section ── */
+.forest-section {
+  background: linear-gradient(180deg, var(--cream) 0%, #F0F2E9 50%, #E8EDE4 100%);
+}
+
+.forest-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.forest-visual {
+  position: relative;
+  height: 500px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.forest-visual-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #2D6A4F 0%, #40916C 40%, #52B788 70%, #95C9A3 100%);
+}
+
+.forest-canopy {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  right: -10%;
+  bottom: 30%;
+  opacity: 0.3;
+  background:
+    radial-gradient(ellipse at 30% 40%, #1B4332 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 50%, #2D6A4F 0%, transparent 50%),
+    radial-gradient(ellipse at 45% 60%, #1B4332 0%, transparent 55%);
+  animation: canopySway 10s infinite ease-in-out;
+}
+
+@keyframes canopySway {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+
+.forest-sun-rays {
+  position: absolute;
+  top: -30%;
+  left: 40%;
+  width: 200px;
+  height: 130%;
+  background: linear-gradient(180deg, rgba(233, 196, 106, 0.3) 0%, rgba(233, 196, 106, 0.05) 60%, transparent 100%);
+  transform: rotate(15deg);
+  animation: sunRays 8s infinite alternate ease-in-out;
+}
+
+@keyframes sunRays {
+  0% { opacity: 0.5; transform: rotate(12deg); }
+  100% { opacity: 0.8; transform: rotate(18deg); }
+}
+
+.forest-deer {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.6;
+  animation: deerFloat 6s infinite ease-in-out;
+}
+
+@keyframes deerFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+.forest-text {
+  padding-right: 2rem;
+}
+
+.stat-row {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 0.5rem;
+}
+
+/* ── Ocean Section ── */
+.ocean-section {
+  background: linear-gradient(180deg, #E8EDE4 0%, #D8E8E0 30%, #C8E0DA 60%, #B8D5CE 100%);
+}
+
+.ocean-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.ocean-visual {
+  position: relative;
+  height: 500px;
+  border-radius: 4px;
+  overflow: hidden;
+  order: -1;
+}
+
+.ocean-visual-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #A8DADC 0%, #457B9D 50%, #1D3557 100%);
+}
+
+.ocean-waves {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  right: -5%;
+  height: 40%;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  right: -10%;
+  height: 100%;
+}
+
+.wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wave:nth-child(1) {
+  animation: waveMove 7s infinite ease-in-out;
+  opacity: 0.3;
+}
+
+.wave:nth-child(2) {
+  animation: waveMove 5s infinite 1s ease-in-out;
+  opacity: 0.2;
+}
+
+.wave:nth-child(3) {
+  animation: waveMove 6s infinite 2s ease-in-out;
+  opacity: 0.15;
+}
+
+@keyframes waveMove {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3%); }
+}
+
+.ocean-light-ripple {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 200px;
+  height: 60px;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 70%);
+  animation: ripplePulse 4s infinite ease-in-out;
+}
+
+@keyframes ripplePulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.3; }
+  50% { transform: scaleX(1.8); opacity: 0.6; }
+}
+
+.ocean-text {
+  padding-left: 2rem;
+}
+
+/* ── Biodiversity Grid ── */
+.biodiversity-section {
+  background: var(--cream-warm);
+}
+
+.biodiversity-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.biodiversity-header .section-title {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.bio-card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.bio-card:hover {
+  transform: translateY(-8px);
+}
+
+.bio-card-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s ease;
+}
+
+.bio-card:hover .bio-card-bg {
+  transform: scale(1.05);
+}
+
+.bio-card:nth-child(1) .bio-card-bg {
+  background: linear-gradient(160deg, #2D6A4F, #40916C);
+}
+.bio-card:nth-child(2) .bio-card-bg {
+  background: linear-gradient(160deg, #457B9D, #A8DADC);
+}
+.bio-card:nth-child(3) .bio-card-bg {
+  background: linear-gradient(160deg, #BC6C25, #D4A373);
+}
+.bio-card:nth-child(4) .bio-card-bg {
+  background: linear-gradient(160deg, #9B8EC4, #C3B8E0);
+}
+
+.bio-card-illustration {
+  position: absolute;
+  inset: 20%;
+  opacity: 0.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bio-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27, 67, 50, 0.6) 0%, transparent 50%);
+}
+
+.bio-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem;
+  color: var(--white);
+}
+
+.bio-card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+
+.bio-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.bio-card-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ── Harmony Section ── */
+.harmony-section {
+  background: linear-gradient(180deg, var(--cream-warm) 0%, #F0EBE0 100%);
+}
+
+.harmony-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.harmony-visual {
+  position: relative;
+}
+
+.circle-composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.circle-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(45, 106, 79, 0.15);
+}
+
+.circle-ring:nth-child(1) {
+  inset: 0;
+  animation: ringRotate 30s infinite linear;
+}
+.circle-ring:nth-child(2) {
+  inset: 12%;
+  animation: ringRotate 20s infinite reverse linear;
+}
+.circle-ring:nth-child(3) {
+  inset: 25%;
+  animation: ringRotate 25s infinite linear;
+}
+.circle-ring:nth-child(4) {
+  inset: 38%;
+  background: radial-gradient(circle, rgba(45, 106, 79, 0.08) 0%, transparent 70%);
+  animation: ringBreathe 6s infinite ease-in-out;
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ringBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.circle-center {
+  position: absolute;
+  inset: 42%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--amber) 0%, var(--terracotta) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  animation: centerPulse 4s infinite ease-in-out;
+}
+
+@keyframes centerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 115, 0.3); }
+  50% { box-shadow: 0 0 0 25px rgba(212, 163, 115, 0); }
+}
+
+.harmony-principles {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.principle-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-left: 2px solid transparent;
+  transition: all 0.4s ease;
+  border-radius: 0 4px 4px 0;
+  cursor: default;
+}
+
+.principle-item:hover {
+  border-left-color: var(--forest);
+  background: rgba(45, 106, 79, 0.04);
+}
+
+.principle-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--moss);
+  line-height: 1;
+  min-width: 50px;
+}
+
+.principle-text h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--earth);
+  margin-bottom: 0.3rem;
+}
+
+.principle-text p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ── Promise Section ── */
+.promise-section {
+  position: relative;
+  background: linear-gradient(180deg, #F0EBE0 0%, #1B4332 60%, #112B20 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 10rem 3rem;
+  overflow: hidden;
+}
+
+.promise-section .section-label {
+  color: var(--amber);
+}
+
+.promise-section .section-title {
+  color: var(--white);
+}
+
+.promise-section .section-title em {
+  color: var(--gold);
+}
+
+.promise-bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image:
+    radial-gradient(circle at 20% 30%, white 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, white 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, white 2px, transparent 2px);
+  background-size: 100px 100px, 120px 120px, 200px 200px;
+  animation: patternShift 20s infinite linear;
+}
+
+@keyframes patternShift {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 100px 100px, -120px 120px, 200px -200px; }
+}
+
+.promise-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.promise-content .section-body {
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 auto 3rem;
+}
+
+.cta-button {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--earth);
+  background: var(--gold);
+  padding: 1rem 2.5rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.cta-button:hover {
+  background: var(--amber);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(233, 196, 106, 0.3);
+}
+
+/* ── Footer ── */
+footer {
+  background: #112B20;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 4rem 3rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--white);
+}
+
+.footer-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── Quote Block ── */
+.quote-block {
+  position: relative;
+  padding: 3rem 2rem;
+  margin: 3rem 0;
+  text-align: center;
+}
+
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  line-height: 0;
+  color: var(--moss);
+  opacity: 0.3;
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--earth);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.quote-author {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  nav {
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .section {
+    padding: 5rem 1.5rem;
+  }
+
+  .forest-layout,
+  .ocean-layout,
+  .harmony-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .ocean-visual {
+    order: 0;
+  }
+
+  .forest-visual,
+  .ocean-visual {
+    height: 350px;
+  }
+
+  .bio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ocean-text,
+  .forest-text {
+    padding: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Noise overlay via body::after -->
+
+<!-- Floating leaf shapes -->
+<div class="floating-shapes">
+  <svg class="floating-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#2D6A4F" />
+    <path d="M50 15 C30 35 25 65 50 85 C75 65 70 35 50 15Z" fill="none" stroke="#40916C" stroke-width="0.5" />
+  </svg>
+  <svg class="floating-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#D4A373" />
+  </svg>
+  <svg class="floating-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#40916C" />
+  </svg>
+  <svg class="floating-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#95C9A3" />
+  </svg>
+  <svg class="floating-leaf" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="40" r="35" fill="#A8DADC" />
+  </svg>
+  <svg class="floating-leaf" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="40" r="35" fill="#E9C46A" />
+  </svg>
+</div>
+
+<!-- Cursor trail -->
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-brand">绿洲 · Oasis</div>
+  <ul class="nav-links">
+    <li><a href="#forest">森林</a></li>
+    <li><a href="#ocean">海洋</a></li>
+    <li><a href="#biodiversity">生灵</a></li>
+    <li><a href="#harmony">共生</a></li>
+    <li><a href="#promise">行动</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg-overlay"></div>
+
+  <div class="hero-leaves">
+    <svg class="hero-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#FFF" />
+    </svg>
+    <svg class="hero-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#FFF" />
+    </svg>
+    <svg class="hero-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#FFF" />
+    </svg>
+    <svg class="hero-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#FFF" />
+    </svg>
+    <svg class="hero-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#FFF" />
+    </svg>
+    <svg class="hero-leaf" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C20 30 10 70 50 95 C90 70 80 30 50 5Z" fill="#FFF" />
+    </svg>
+  </div>
+
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-pre-title">The Beauty of Life</p>
+    <h1 class="hero-title">
+      生命中的<br><em>美好</em>
+    </h1>
+    <p class="hero-subtitle">
+      每一片叶子都在呼吸，每一条河流都在歌唱。
+      当我们俯身倾听自然的心跳，便找到了回家的路。
+    </p>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span>向下探索</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Forest Section -->
+<section class="section forest-section" id="forest">
+  <div class="section-inner forest-layout">
+    <div class="forest-visual reveal">
+      <div class="forest-visual-bg"></div>
+      <div class="forest-canopy"></div>
+      <div class="forest-sun-rays"></div>
+      <svg class="forest-deer" width="60" height="80" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="55" rx="12" ry="18" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="30" cy="30" r="8" fill="rgba(255,255,255,0.4)"/>
+        <line x1="25" y1="25" x2="15" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="35" y1="25" x2="45" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18" y1="22" x2="10" y2="10" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="42" y1="22" x2="50" y2="10" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="30" y1="73" x2="26" y2="78" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="30" y1="73" x2="34" y2="78" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="forest-text">
+      <p class="section-label reveal reveal-delay-1">Forest · 森林</p>
+      <h2 class="section-title reveal reveal-delay-1">
+        大地的 <em>肺</em>，<br>生命的摇篮
+      </h2>
+      <div class="section-divider reveal reveal-delay-2">
+        <span class="dot"></span>
+      </div>
+      <p class="section-body reveal reveal-delay-2">
+        森林是地球最古老的诗篇。每一棵树都是时间的见证者，
+        用年轮记录着千年的故事。从亚马逊雨林的晨雾到北欧针叶林的静谧，
+        森林以它沉默而有力的方式维系着这颗星球的呼吸。
+      </p>
+      <div class="stat-row reveal reveal-delay-3">
+        <div class="stat-item">
+          <div class="stat-number">80%</div>
+          <div class="stat-label">陆地生物多样性</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1.6B</div>
+          <div class="stat-label">人口依赖森林</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">30%</div>
+          <div class="stat-label">陆地面积覆盖</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-inner" style="margin-top: 5rem;">
+    <div class="quote-block reveal">
+      <span class="quote-mark">&ldquo;</span>
+      <p class="quote-text">
+        森林是先于我们存在的智慧，是比文明更古老的秩序。<br>
+        当我们走进森林，不是征服者，而是归家的孩子。
+      </p>
+      <p class="quote-author">— 约翰·缪尔</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ocean Section -->
+<section class="section ocean-section" id="ocean">
+  <div class="section-inner ocean-layout">
+    <div class="ocean-text">
+      <p class="section-label reveal reveal-delay-1">Ocean · 海洋</p>
+      <h2 class="section-title reveal reveal-delay-1">
+        蓝色的 <em>心跳</em>，<br>万物的起源
+      </h2>
+      <div class="section-divider reveal reveal-delay-2">
+        <span class="dot"></span>
+      </div>
+      <p class="section-body reveal reveal-delay-2">
+        海洋覆盖了地球表面的71%，却是人类探索最少的地方。
+        从珊瑚礁的绚烂到深海热泉的神秘，海洋是生命的起点，
+        也是维持气候平衡的关键。每一声潮汐，都是地球的脉搏。
+      </p>
+      <div class="stat-row reveal reveal-delay-3">
+        <div class="stat-item">
+          <div class="stat-number">71%</div>
+          <div class="stat-label">地球表面</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50%</div>
+          <div class="stat-label">氧气来源</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">94%</div>
+          <div class="stat-label">生命栖息地</div>
+        </div>
+      </div>
+    </div>
+    <div class="ocean-visual reveal">
+      <div class="ocean-visual-bg"></div>
+      <div class="ocean-light-ripple"></div>
+      <div class="ocean-waves">
+        <div class="wave">
+          <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 100 C120 160 240 40 360 100 C480 160 600 40 720 100 C840 160 960 40 1080 100 C1200 160 1320 40 1440 100 L1440 200 L0 200Z" fill="rgba(255,255,255,0.3)"/>
+          </svg>
+        </div>
+        <div class="wave">
+          <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120 C180 60 360 180 540 120 C720 60 900 180 1080 120 C1260 60 1440 180 1440 120 L1440 200 L0 200Z" fill="rgba(255,255,255,0.25)"/>
+          </svg>
+        </div>
+        <div class="wave">
+          <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 80 C100 140 200 20 300 80 C400 140 500 20 600 80 C700 140 800 20 900 80 C1000 140 1100 20 1200 80 C1300 140 1400 20 1440 80 L1440 200 L0 200Z" fill="rgba(255,255,255,0.2)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Biodiversity Section -->
+<section class="section biodiversity-section" id="biodiversity">
+  <div class="section-inner">
+    <div class="biodiversity-header">
+      <p class="section-label reveal">Biodiversity · 生灵</p>
+      <h2 class="section-title reveal">
+        万千物种，<em>共生共荣</em>
+      </h2>
+      <p class="section-body reveal reveal-delay-1" style="margin: 1rem auto 0; text-align: center;">
+        每一个物种都是大自然精心雕琢的杰作，它们共同编织着地球生命的壮丽图景。
+      </p>
+    </div>
+
+    <div class="bio-grid">
+      <div class="bio-card reveal reveal-delay-1">
+        <div class="bio-card-bg"></div>
+        <div class="bio-card-illustration">
+          <svg width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 5 C20 20 10 40 15 65 C20 75 30 80 40 80 C50 80 60 75 65 65 C70 40 60 20 40 5Z" fill="white"/>
+            <path d="M40 30 L40 75" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+            <path d="M40 40 L25 55 M40 45 L55 55" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="bio-card-overlay"></div>
+        <div class="bio-card-content">
+          <div class="bio-card-icon">🌿</div>
+          <h3 class="bio-card-title">热带雨林</h3>
+          <p class="bio-card-subtitle">地球的基因宝库</p>
+        </div>
+      </div>
+
+      <div class="bio-card reveal reveal-delay-2">
+        <div class="bio-card-bg"></div>
+        <div class="bio-card-illustration">
+          <svg width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="50" rx="30" ry="35" fill="white"/>
+            <circle cx="40" cy="40" r="8" fill="rgba(0,0,0,0.15)"/>
+            <path d="M25 50 C30 45 50 45 55 50" stroke="rgba(0,0,0,0.15)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="30" cy="38" rx="3" ry="2" fill="rgba(0,0,0,0.15)"/>
+            <ellipse cx="50" cy="38" rx="3" ry="2" fill="rgba(0,0,0,0.15)"/>
+          </svg>
+        </div>
+        <div class="bio-card-overlay"></div>
+        <div class="bio-card-content">
+          <div class="bio-card-icon">🐋</div>
+          <h3 class="bio-card-title">海洋世界</h3>
+          <p class="bio-card-subtitle">深蓝中的奇迹</p>
+        </div>
+      </div>
+
+      <div class="bio-card reveal reveal-delay-3">
+        <div class="bio-card-bg"></div>
+        <div class="bio-card-illustration">
+          <svg width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="40,5 60,30 55,55 25,55 20,30" fill="white"/>
+            <circle cx="40" cy="30" r="10" fill="rgba(0,0,0,0.1)"/>
+            <circle cx="40" cy="28" r="3" fill="rgba(0,0,0,0.15)"/>
+            <path d="M33 33 L40 40 L47 33" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="bio-card-overlay"></div>
+        <div class="bio-card-content">
+          <div class="bio-card-icon">🦅</div>
+          <h3 class="bio-card-title">天空翱翔</h3>
+          <p class="bio-card-subtitle">飞羽与自由</p>
+        </div>
+      </div>
+
+      <div class="bio-card reveal reveal-delay-4">
+        <div class="bio-card-bg"></div>
+        <div class="bio-card-illustration">
+          <svg width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="55" rx="25" ry="30" fill="white"/>
+            <circle cx="40" cy="25" r="12" fill="white"/>
+            <rect x="36" y="55" width="8" height="20" rx="2" fill="rgba(0,0,0,0.1)"/>
+            <rect x="30" y="60" width="8" height="15" rx="2" fill="rgba(0,0,0,0.1)"/>
+            <rect x="42" y="60" width="8" height="15" rx="2" fill="rgba(0,0,0,0.1)"/>
+          </svg>
+        </div>
+        <div class="bio-card-overlay"></div>
+        <div class="bio-card-content">
+          <div class="bio-card-icon">🌾</div>
+          <h3 class="bio-card-title">草原生灵</h3>
+          <p class="bio-card-subtitle">旷野中的家园</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Harmony Section -->
+<section class="section harmony-section" id="harmony">
+  <div class="section-inner">
+    <p class="section-label reveal">Harmony · 共生</p>
+    <h2 class="section-title reveal">
+      人与自然的 <em>圆舞曲</em>
+    </h2>
+    <div class="section-divider reveal">
+      <span class="dot"></span>
+    </div>
+
+    <div class="harmony-layout">
+      <div class="harmony-visual reveal">
+        <div class="circle-composition">
+          <div class="circle-ring"></div>
+          <div class="circle-ring"></div>
+          <div class="circle-ring"></div>
+          <div class="circle-ring"></div>
+          <div class="circle-center">🌍</div>
+        </div>
+      </div>
+
+      <div class="harmony-text">
+        <p class="section-body reveal reveal-delay-1" style="max-width: 100%;">
+          人类从来不是自然的主宰者，而是自然交响曲中的一个音符。
+          当我们学会倾听、尊重与回馈，才能真正找到在这颗星球上的位置。
+        </p>
+
+        <div class="harmony-principles">
+          <div class="principle-item reveal reveal-delay-1">
+            <div class="principle-number">01</div>
+            <div class="principle-text">
+              <h4>尊重生命权</h4>
+              <p>每一个物种都有其存在的意义和价值，生物多样性的保护是对生命最深沉的敬意。</p>
+            </div>
+          </div>
+
+          <div class="principle-item reveal reveal-delay-2">
+            <div class="principle-number">02</div>
+            <div class="principle-text">
+              <h4>循环共生</h4>
+              <p>自然中没有废物，一切都在循环中重生。人类的创造应学习这样的智慧。</p>
+            </div>
+          </div>
+
+          <div class="principle-item reveal reveal-delay-3">
+            <div class="principle-number">03</div>
+            <div class="principle-text">
+              <h4>代际责任</h4>
+              <p>我们不是从祖先那里继承了地球，而是从子孙那里借用了它。</p>
+            </div>
+          </div>
+
+          <div class="principle-item reveal reveal-delay-4">
+            <div class="principle-number">04</div>
+            <div class="principle-text">
+              <h4>自然为师</h4>
+              <p>从鸟类的飞行到蚂蚁的协作，大自然是人类最伟大的导师。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promise Section -->
+<section class="section promise-section" id="promise">
+  <div class="promise-bg-pattern"></div>
+  <div class="promise-content">
+    <p class="section-label reveal">Our Promise · 我们的承诺</p>
+    <h2 class="section-title reveal">
+      今天的行动，<br><em>明天的希望</em>
+    </h2>
+    <p class="section-body reveal reveal-delay-1">
+      地球不需要人类，人类需要地球。每一个微小的环保行动，
+      都是对未来的一份承诺。从减少塑料使用到支持可再生能源，
+      从保护身边的绿地到倡导可持续的生活方式——改变，始于你我。
+    </p>
+    <a href="#" class="cta-button reveal reveal-delay-2" onclick="scrollToTop(event)">加入守护行动</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">绿洲 · Oasis</div>
+    <p class="footer-text">与自然共生，为生命喝彩</p>
+  </div>
+</footer>
+
+<script>
+// ── Scroll-triggered reveal animations ──
+const observerOptions = {
+  threshold: 0.15,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Navbar scroll effect ──
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+
+  if (currentScroll > 100) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+
+  lastScroll = currentScroll;
+});
+
+// ── Cursor trail effect ──
+const cursorTrail = document.getElementById('cursorTrail');
+let mouseX = 0, mouseY = 0;
+let trailX = 0, trailY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorTrail.style.opacity = '0.6';
+});
+
+document.addEventListener('mouseleave', () => {
+  cursorTrail.style.opacity = '0';
+});
+
+function animateTrail() {
+  trailX += (mouseX - trailX) * 0.15;
+  trailY += (mouseY - trailY) * 0.15;
+  cursorTrail.style.left = (trailX - 3) + 'px';
+  cursorTrail.style.top = (trailY - 3) + 'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// ── Parallax effect on hero elements ──
+window.addEventListener('scroll', () => {
+  const scrollY = window.pageYOffset;
+  const heroLeaves = document.querySelectorAll('.hero-leaf');
+
+  heroLeaves.forEach((leaf, i) => {
+    const speed = 0.3 + (i * 0.1);
+    leaf.style.transform = `translateY(${scrollY * speed}px) rotate(${scrollY * 0.02}deg)`;
+  });
+
+  // Parallax on hero content
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent && scrollY < window.innerHeight) {
+    heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+    heroContent.style.opacity = 1 - (scrollY / window.innerHeight);
+  }
+});
+
+// ── Smooth CTA action ──
+function scrollToTop(e) {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Bio card tilt on hover ──
+document.querySelectorAll('.bio-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / centerY * -6;
+    const rotateY = (x - centerX) / centerX * 6;
+
+    card.style.transform = `translateY(-8px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'translateY(0) perspective(1000px) rotateX(0deg) rotateY(0deg)';
+  });
+});
+
+// ── Principle items stagger animation ──
+document.querySelectorAll('.principle-item').forEach((item, i) => {
+  item.style.transitionDelay = `${i * 0.1}s`;
+});
+
+console.log('🌿 生命中的美好 — 愿你与自然温柔相待');
+</script>
+
+</body>
+</html>
